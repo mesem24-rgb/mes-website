@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work/constructflow",
     "/work/compass-crm",
     "/work/elite-ball-co",
+    "/work/jw-chain-contractors",
+    "/work/budnick-health-insurance",
   ];
 
   return routes.map((route) => ({

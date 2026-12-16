@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ThankYouPage() {
   return (
-    <main className="min-h-[70vh] bg-[#070b12] text-white">
+    <main id="main-content" className="min-h-[70vh] bg-[#070b12] text-white">
       <section className="mes-section">
         <div className="mes-container">
           <div className="max-w-3xl">

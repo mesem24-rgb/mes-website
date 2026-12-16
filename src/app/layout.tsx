@@ -18,7 +18,7 @@ const organizationSchema = {
   url: "https://www.mes-solutions.dev",
   email: "michael@mes-solutions.dev",
 
-  logo: "https://www.mes-solutions.dev/images/og-image.png",
+  logo: "https://www.mes-solutions.dev/images/mes-logo.svg",
 
   founder: {
     "@type": "Person",
@@ -26,7 +26,7 @@ const organizationSchema = {
   },
 
   description:
-    "MES Solutions is a Gulfport, Mississippi software development business providing custom websites, website optimization, SEO, AI search visibility, workflow automation, and business software solutions.",
+    "MES Solutions is a Gulfport, Mississippi business technology consultancy providing business and systems analysis, technical project management, software implementation, custom software, workflow automation, website development, and digital optimization.",
 
   areaServed: [
     {
@@ -44,6 +44,10 @@ const organizationSchema = {
   ],
 
   knowsAbout: [
+    "Business technology consulting",
+    "Technical project management",
+    "Business systems analysis",
+    "Software implementation",
     "Business website development",
     "Website performance optimization",
     "Technical search engine optimization",
@@ -61,14 +65,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mes-solutions.dev"),
 
   title: {
-    default: "MES | Custom Websites & Workflow Software",
-    template: "%s | MES",
+    default: "MES Solutions | Business Technology Consulting & Software",
+    template: "%s | MES Solutions",
   },
 
   description:
-    "MES builds custom websites, workflow applications, and practical software solutions for businesses in Gulfport and across the Mississippi Gulf Coast.",
+    "MES Solutions helps businesses in Gulfport, the Mississippi Gulf Coast, and nationwide solve operational challenges through technology consulting, systems improvement, software implementation, and digital optimization.",
 
-  applicationName: "MES",
+  applicationName: "MES Solutions",
 
   authors: [
     {
@@ -79,6 +83,10 @@ export const metadata: Metadata = {
   creator: "Michael Sullivan",
 
   keywords: [
+    "business technology consulting",
+    "technical project management",
+    "business systems analysis",
+    "software implementation",
     "custom software development",
     "business websites",
     "workflow applications",
@@ -93,15 +101,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "MES",
-    title: "MES | Software Built Around Your Business",
+    siteName: "MES Solutions",
+    title: "MES Solutions | Technology That Fits the Way You Work",
     description:
-      "Thoughtful guidance, collaborative design, and software built around the way your business actually works.",
+      "Business consulting, systems improvement, software implementation, and digital solutions built around the way you work.",
     images: [
       {
         url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
+        width: 1731,
+        height: 909,
         alt: "MES — Meaningful. Empowering. Solutions.",
       },
     ],
@@ -109,9 +117,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "MES | Software Built Around Your Business",
+    title: "MES Solutions | Technology That Fits the Way You Work",
     description:
-      "Thoughtful guidance, collaborative design, and software built around the way your business actually works.",
+      "Business consulting, systems improvement, software implementation, and digital solutions built around the way you work.",
     images: ["/images/og-image.png"],
   },
 
@@ -129,6 +137,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         {children}
 
         <Analytics />
