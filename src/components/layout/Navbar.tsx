@@ -8,17 +8,17 @@ import { trackClarityEvent } from "@/lib/clarity";
 
 const navigationItems = [
   {
-    label: "Journey",
+    label: "Our Approach",
     href: "/#journey",
     sectionId: "journey",
   },
   {
-    label: "Services",
+    label: "Solutions",
     href: "/services",
     sectionId: "",
   },
   {
-    label: "Work",
+    label: "Our Work",
     href: "/work",
     sectionId: "",
   },
@@ -31,7 +31,7 @@ const navigationItems = [
 
 export function Navbar() {
   const pathname = usePathname();
-const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -80,9 +80,7 @@ const menuButtonRef = useRef<HTMLButtonElement>(null);
 
         const mostVisibleSection = visibleEntries[0];
 
-        if (mostVisibleSection) {
-          setActiveSection(mostVisibleSection.target.id);
-        }
+        setActiveSection(mostVisibleSection?.target.id ?? "");
       },
       {
         root: null,
@@ -196,8 +194,8 @@ const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleShare = async () => {
     const shareData = {
-      title: "MES | Software Built Around Your Business",
-      text: "Thoughtful software built around the way your business works.",
+      title: "MES Solutions | Business Technology & Consulting",
+      text: "Technology that fits the way you work. Business consulting, software solutions, systems improvement, and digital growth.",
       url: window.location.href,
     };
 
@@ -243,33 +241,27 @@ const menuButtonRef = useRef<HTMLButtonElement>(null);
           ].join(" ")}
         >
           {/* SECTION: Brand */}
-          <Link
-            href="/"
-            aria-label="MES home"
-            onClick={handleHomeClick}
-            className="group relative z-50 flex items-center"
-          >
-            <span className="relative inline-flex items-center">
-              <span
-                className={[
-                  "font-semibold tracking-[-0.065em] text-white transition-all duration-500",
-                  isScrolled ? "text-lg" : "text-xl",
-                ].join(" ")}
-              >
-                MES
-              </span>
-
-              <span
-                aria-hidden="true"
-                className={[
-                  "absolute -right-3 rounded-full bg-blue-400 transition-all duration-500",
-                  "shadow-[0_0_14px_rgba(96,165,250,0.85)]",
-                  "group-hover:scale-125 group-hover:shadow-[0_0_20px_rgba(96,165,250,1)]",
-                  isScrolled ? "top-0.5 h-1.5 w-1.5" : "top-0 h-1.5 w-1.5",
-                ].join(" ")}
-              />
-            </span>
-          </Link>
+<Link
+  href="/"
+  aria-label="MES Solutions home"
+  onClick={handleHomeClick}
+  className="group relative z-50 flex shrink-0 items-center"
+>
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  <img
+    src="/images/mes-logo.svg"
+    alt=""
+    width={400}
+    height={132}
+    className={[
+      "block h-auto object-contain transition-all duration-500",
+      "group-hover:drop-shadow-[0_0_12px_rgba(0,114,227,0.35)]",
+      isScrolled
+        ? "w-[110px] sm:w-[125px]"
+        : "w-[130px] sm:w-[155px]",
+    ].join(" ")}
+  />
+</Link>
 
           {/* SECTION: Desktop navigation */}
           <nav
@@ -434,7 +426,8 @@ const menuButtonRef = useRef<HTMLButtonElement>(null);
 
           <div className="mt-auto pt-12">
             <p className="mes-body max-w-sm">
-              Have an idea, workflow, or business problem worth exploring?
+              Better systems. Smarter processes. Clearer direction. Let&apos;s
+              explore what technology can do for your business.
             </p>
 
             <Link

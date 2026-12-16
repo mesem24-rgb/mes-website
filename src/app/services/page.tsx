@@ -45,17 +45,17 @@ export const metadata: Metadata = {
 const servicePaths = [
   {
     number: "01",
-    icon: Blocks,
-    title: "Build something new",
+    icon: Compass,
+    title: "Find the right direction",
     description:
-      "Turn an idea, manual process, or business need into a focused digital product designed around how the work actually happens.",
+      "Make informed technology decisions before committing time, money, and resources. MES helps you understand business challenges, evaluate existing systems, and develop a practical roadmap aligned with your operational goals.",
     services: [
-      "Custom software development",
-      "Workflow platforms",
-      "Internal tools",
-      "Client and team portals",
-      "Custom CRM systems",
-      "New product MVPs",
+      "Business & technology assessments",
+      "Business process analysis",
+      "Technology strategy & consulting",
+      "Requirements gathering",
+      "Software selection & planning",
+      "Technical project management",
     ],
   },
   {
@@ -63,104 +63,169 @@ const servicePaths = [
     icon: RefreshCw,
     title: "Improve what exists",
     description:
-      "Modernize an existing website, workflow, or software experience without automatically starting over from scratch.",
+      "Your existing technology should support your business, not slow it down. MES identifies inefficiencies, simplifies workflows, connects systems, and improves digital performance without unnecessary rebuilding.",
     services: [
-      "Website redesigns",
-      "Workflow improvement",
-      "Interface modernization",
-      "Process simplification",
-      "Feature additions",
-      "System usability improvements",
+      "Business systems analysis",
+      "Workflow optimization & automation",
+      "Systems integration",
+      "Software modernization",
+      "Website performance & accessibility",
+      "SEO & AI search visibility",
     ],
   },
   {
     number: "03",
-    icon: Compass,
-    title: "Find the right direction",
+    icon: Blocks,
+    title: "Build something new",
     description:
-      "Clarify what should be built, what should be improved, and where technology can meaningfully support the business before development begins.",
+      "Turn business needs into practical technology solutions. From selecting and implementing software to developing custom applications and websites, MES delivers solutions designed around the way your business operates.",
     services: [
-      "Software planning",
-      "Workflow discovery",
-      "Technology guidance",
-      "MVP definition",
-      "Feature prioritization",
-      "Solution mapping",
+      "Software implementation & consulting",
+      "Custom software development",
+      "CRM & business management systems",
+      "Internal business tools",
+      "Client & employee portals",
+      "Professional website development",
     ],
   },
 ];
 
 const serviceTypes = [
   {
-    icon: Globe2,
-    title: "Business websites",
+    icon: Compass,
+    title: "Business & technology consulting",
     description:
-      "A website should do more than give your business an online address. MES builds professional, search-friendly websites designed to help customers discover your business, understand your services, and take the next step.",
-    caseStudy: {
-      label: "See Elite Ball Co.",
-      href: "/work/elite-ball-co",
-    },
+      "Make informed technology decisions with a clear understanding of your business goals, existing systems, operational challenges, and opportunities for improvement.",
   },
   {
-    icon: Compass,
-    title: "Website optimization & visibility",
+    icon: Workflow,
+    title: "Business process & systems analysis",
     description:
-      "Improve how your existing website performs, how search engines understand it, and how easily customers can find your business. From technical SEO and performance to content structure and AI search readiness.",
+      "Identify bottlenecks, disconnected systems, and inefficient workflows. Translate business needs into clear requirements and practical recommendations.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Technical project management",
+    description:
+      "Keep technology initiatives organized and moving forward through project planning, stakeholder communication, requirements management, and implementation oversight.",
+  },
+  {
+    icon: Blocks,
+    title: "Software implementation",
+    description:
+      "Evaluate, select, configure, and implement software that supports your operations. Help your team transition from existing processes to more effective business systems.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Automation & systems integration",
+    description:
+      "Reduce repetitive work, improve information flow, and connect existing business tools through practical automation and systems integration.",
   },
   {
     icon: LayoutDashboard,
     title: "Custom business software",
     description:
-      "Replace disconnected spreadsheets, manual tracking, and software that doesn't fit with purpose-built systems designed around your business operations.",
+      "Replace disconnected spreadsheets and inefficient tools with purpose-built applications, CRM systems, management platforms, and internal business software.",
     caseStudy: {
       label: "See ConstructFlow",
       href: "/work/constructflow",
     },
   },
   {
-    icon: BriefcaseBusiness,
-    title: "Client & team portals",
+    icon: Globe2,
+    title: "Professional website development",
     description:
-      "Give customers, employees, and teams a secure, organized place to share information, manage activity, and stay connected.",
+      "Build responsive, accessible, search-friendly websites designed to communicate your value, establish credibility, and support business growth.",
+    caseStudy: {
+      label: "See Elite Ball Co.",
+      href: "/work/elite-ball-co",
+    },
+  },
+  {
+    icon: Wrench,
+    title: "Digital optimization & visibility",
+    description:
+      "Improve website performance, accessibility, technical SEO, and visibility across traditional search engines and AI-powered discovery platforms.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Client & employee portals",
+    description:
+      "Create organized digital environments where customers, employees, and teams can access information, manage activity, and collaborate more effectively.",
     caseStudy: {
       label: "See Compass CRM",
       href: "/work/compass-crm",
     },
-  },
-  {
-    icon: Workflow,
-    title: "Workflow automation",
-    description:
-      "Reduce repetitive tasks, manual handoffs, and unnecessary administrative work by connecting processes and creating more efficient ways to operate.",
-  },
-  {
-    icon: Wrench,
-    title: "Software planning & guidance",
-    description:
-      "Not sure what technology your business needs? MES helps evaluate your current tools, identify opportunities, prioritize features, and develop a practical plan before investing in development.",
   },
 ];
 
 const process = [
   {
     number: "01",
-    title: "Understand",
-    text: "We begin with the business problem, current workflow, constraints, and the people who will actually use the solution.",
+    title: "Discover",
+    text: "Understand your business objectives, operational challenges, existing technology, and the people who depend on it.",
   },
   {
     number: "02",
-    title: "Define",
-    text: "The problem becomes a focused set of priorities, requirements, and decisions so the work has a clear direction.",
+    title: "Assess",
+    text: "Evaluate business processes, existing systems, requirements, and opportunities for meaningful improvement.",
   },
   {
     number: "03",
-    title: "Build",
-    text: "The product is designed and developed in visible stages with opportunities for feedback throughout the process.",
+    title: "Plan",
+    text: "Define priorities, recommend the right solutions, establish requirements, and create a practical implementation roadmap.",
   },
   {
     number: "04",
-    title: "Improve",
-    text: "After launch, the solution can evolve as the business learns, grows, and identifies what should come next.",
+    title: "Implement",
+    text: "Manage and execute the agreed solution through software configuration, integration, development, and collaborative project delivery.",
+  },
+  {
+    number: "05",
+    title: "Optimize",
+    text: "Evaluate results, support adoption, identify improvements, and ensure technology continues to serve your business goals.",
+  },
+];
+
+const technologyPartnerships = [
+  {
+    number: "01",
+    icon: Compass,
+    title: "Technology Advisor",
+    description:
+      "Professional technology guidance for businesses that need clarity, informed decisions, and a practical direction without a full-time technical resource.",
+    services: [
+      "Technology strategy & guidance",
+      "Software evaluation",
+      "Investment prioritization",
+      "Periodic strategy consultations",
+    ],
+  },
+  {
+    number: "02",
+    icon: Workflow,
+    title: "Business Technology Partner",
+    description:
+      "Ongoing support for growing businesses that need to improve systems, streamline operations, and implement technology more effectively.",
+    services: [
+      "Business systems improvement",
+      "Workflow optimization",
+      "Implementation support",
+      "Technology project planning",
+    ],
+  },
+  {
+    number: "03",
+    icon: BriefcaseBusiness,
+    title: "Fractional Technology Management",
+    description:
+      "Flexible technology leadership for organizations that need strategic direction, project oversight, and accountability without the overhead of a full-time technology manager.",
+    services: [
+      "Technology project oversight",
+      "Vendor & stakeholder coordination",
+      "Strategic technology roadmaps",
+      "Progress & performance reporting",
+    ],
   },
 ];
 
@@ -239,18 +304,28 @@ export default function ServicesPage() {
                   Services
                 </p>
 
-                <h1 className="mt-6 max-w-[10ch] text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.075em]">
-                  Software built around the way you work.
+                <h1 className="mt-6 max-w-[12ch] text-[clamp(3rem,8vw,7rem)] font-semibold leading-[0.9] tracking-[-0.075em]">
+                  Business first.
+                  <br />
+                  <span className="mes-accent-text">
+                    Technology with purpose.
+                  </span>
                 </h1>
               </div>
 
               <div className="max-w-xl lg:justify-self-end">
-                <p className="text-lg leading-8 text-white/52">
-                  MES provides custom website and software development for small
-                  and growing businesses in Gulfport and across the Mississippi
-                  Gulf Coast, turning disconnected tools, manual processes, and
-                  new ideas into focused digital solutions that are easier to
-                  use and grow.
+                <p className="text-lg leading-8 text-white/65">
+                  MES Solutions bridges the gap between business needs and
+                  technology. We help organizations understand challenges,
+                  improve operations, select the right systems, and manage
+                  technology projects from initial planning through
+                  implementation.
+                </p>
+
+                <p className="mt-5 text-lg leading-8 text-white/65">
+                  Whether you need strategic guidance, better business
+                  processes, custom software, or a stronger digital presence, we
+                  start with what makes sense for your business.
                 </p>
 
                 <Link
@@ -280,10 +355,11 @@ export default function ServicesPage() {
                 </h2>
               </div>
 
-              <p className="max-w-xl text-base leading-8 text-white/46 lg:pt-2">
-                Not every business needs a brand-new application. Sometimes the
-                right answer is improving what already exists. Sometimes the
-                first step is simply figuring out what should happen next.
+              <p className="max-w-xl text-base leading-8 text-white/60 lg:pt-2">
+                Technology decisions should begin with business objectives, not
+                predetermined solutions. Whether you need clearer direction,
+                more efficient operations, or new technology, MES helps you
+                determine the right approach before committing resources.
               </p>
             </div>
 
@@ -332,7 +408,118 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* WHAT WE BUILD */}
+        {/* BUSINESS & TECHNOLOGY ASSESSMENT */}
+        <section
+          id="assessment"
+          className="mes-section relative overflow-hidden border-t border-white/[0.08]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-blue-500/[0.06] blur-[150px]"
+          />
+
+          <div className="mes-container relative">
+            <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+              <Reveal direction="up">
+                <div>
+                  <p className="mes-eyebrow">
+                    <span className="mes-accent-dot" />
+                    Start with clarity
+                  </p>
+
+                  <h2 className="mt-6 max-w-[13ch] text-[clamp(2.75rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.065em]">
+                    Know what your business needs.
+                  </h2>
+
+                  <p className="mt-7 text-base leading-8 text-white/65">
+                    Not every business challenge requires new software.
+                    Sometimes the greatest opportunity is improving a process,
+                    connecting existing systems, or making better use of the
+                    technology you already have.
+                  </p>
+
+                  <p className="mt-5 text-base leading-8 text-white/65">
+                    Our Business &amp; Technology Assessment identifies
+                    opportunities for improvement and provides a practical
+                    roadmap for moving forward.
+                  </p>
+
+                  <Link
+                    href="/#contact"
+                    className="mes-button mes-button-primary group mt-8 inline-flex"
+                  >
+                    Schedule a discovery conversation
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+              </Reveal>
+
+              <div>
+                <p className="mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-blue-300">
+                  What we evaluate
+                </p>
+
+                <div className="border-t border-white/10">
+                  {[
+                    {
+                      title: "Business operations",
+                      description:
+                        "Identify inefficiencies and operational challenges.",
+                    },
+                    {
+                      title: "Existing technology",
+                      description:
+                        "Evaluate whether your current tools support your goals.",
+                    },
+                    {
+                      title: "Workflows & automation",
+                      description:
+                        "Find opportunities to reduce unnecessary manual work.",
+                    },
+                    {
+                      title: "Software & systems",
+                      description:
+                        "Identify gaps, integration needs, and improvement opportunities.",
+                    },
+                    {
+                      title: "Digital presence",
+                      description:
+                        "Evaluate visibility, performance, and customer experience.",
+                    },
+                    {
+                      title: "Technology roadmap",
+                      description:
+                        "Prioritize recommendations and future investments.",
+                    },
+                  ].map((item, index) => (
+                    <Reveal key={item.title} direction="up" delay={index * 70}>
+                      <div className="grid grid-cols-[2rem_1fr] gap-4 border-b border-white/10 py-5">
+                        <span className="font-mono text-xs text-blue-300/75">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <div>
+                          <h3 className="text-lg font-semibold text-white">
+                            {item.title}
+                          </h3>
+
+                          <p className="mt-2 text-sm leading-7 text-white/60">
+                            {item.description}
+                          </p>
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CORE BUSINESS & TECHNOLOGY SERVICES */}
         <section className="mes-section relative overflow-hidden border-t border-white/[0.08] bg-[#252A30]/80">
           <div
             aria-hidden="true"
@@ -344,18 +531,19 @@ export default function ServicesPage() {
               <div>
                 <p className="mes-eyebrow">
                   <span className="mes-accent-dot" />
-                  What we can create
+                  Our capabilities
                 </p>
 
-                <h2 className="mt-6 max-w-[10ch] text-[clamp(3rem,6vw,5.5rem)] font-semibold leading-[0.94] tracking-[-0.065em]">
-                  Practical digital tools for real business needs.
+                <h2 className="mt-6 max-w-[12ch] text-[clamp(3rem,6vw,5.5rem)] font-semibold leading-[0.94] tracking-[-0.065em]">
+                  Expertise beyond development.
                 </h2>
               </div>
 
-              <p className="max-w-xl text-base leading-8 text-white/46 lg:pt-2">
-                The technology changes from project to project. The goal stays
-                the same: create something that makes the business clearer,
-                easier to operate, or easier for customers to engage with.
+              <p className="max-w-xl text-base leading-8 text-white/65 lg:pt-2">
+                From identifying the problem to implementing the solution, MES
+                combines business experience, technical expertise, and project
+                leadership to help organizations make better technology
+                decisions and achieve meaningful results.
               </p>
             </div>
 
@@ -421,13 +609,15 @@ export default function ServicesPage() {
                 </h2>
               </div>
 
-              <p className="max-w-xl text-base leading-8 text-white/46 lg:pt-2">
-                The process stays visible and collaborative. Each stage should
-                create enough clarity to make the next decision confidently.
+              <p className="max-w-xl text-base leading-8 text-white/65 lg:pt-2">
+                Every engagement begins with understanding your business. Our
+                collaborative approach connects business requirements,
+                technology decisions, and implementation through clear
+                communication and accountability at every stage.
               </p>
             </div>
 
-            <div className="mt-16 grid border-t border-white/[0.08] lg:mt-24 lg:grid-cols-4">
+            <div className="mt-16 grid border-t border-white/[0.08] lg:mt-24 lg:grid-cols-5">
               {process.map((step, index) => (
                 <Reveal
                   key={step.number}
@@ -438,7 +628,7 @@ export default function ServicesPage() {
                   <article
                     key={step.number}
                     className={[
-                      "border-b border-white/[0.08] py-10 lg:min-h-[20rem] lg:border-b-0 lg:px-8 lg:py-12",
+                      "border-b border-white/[0.08] py-10 lg:min-h-[20rem] lg:border-b-0 lg:px-5 lg:py-12 xl:px-8",
                       index === 0
                         ? "lg:pl-0"
                         : "lg:border-l lg:border-white/[0.08]",
@@ -449,7 +639,7 @@ export default function ServicesPage() {
                       {step.number}
                     </span>
 
-                    <h3 className="mt-8 text-3xl font-semibold tracking-[-0.045em] text-white/80">
+                    <h3 className="mt-8 text-2xl font-semibold tracking-[-0.045em] text-white/80 xl:text-3xl">
                       {step.title}
                     </h3>
 
@@ -478,29 +668,31 @@ export default function ServicesPage() {
                 </p>
 
                 <h2 className="mt-5 max-w-[12ch] text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">
-                  Building it is only part of the solution.
+                  The right technology is only part of the solution.
                 </h2>
 
-                <p className="mt-7 max-w-md text-base leading-8 text-white/55">
-                  Today, almost anyone can launch a website or generate an
-                  application with the right tools. But getting something online
-                  isn't the same as making it work for your business.
+                <p className="mt-7 max-w-md text-base leading-8 text-white/65">
+                  Technology is more accessible than ever. But choosing the
+                  right tools, connecting systems, managing implementation, and
+                  ensuring they deliver business value still requires experience
+                  and direction.
                 </p>
 
-                <p className="mt-5 max-w-md text-base leading-8 text-white/55">
-                  MES brings business experience, technical development, and a
-                  practical understanding of how people work together to create
-                  solutions that serve a purpose beyond launch.
+                <p className="mt-5 max-w-md text-base leading-8 text-white/65">
+                  MES combines business leadership, technical expertise, and
+                  practical problem-solving to help organizations make better
+                  decisions and implement technology with purpose.
                 </p>
               </div>
 
               <div className="grid gap-0 border-t border-white/[0.08]">
                 {[
-                  "Your website exists, but customers aren't finding it or taking the next step.",
-                  "You've tried templates or AI tools, but need help turning the result into something reliable and maintainable.",
-                  "Your business has outgrown spreadsheets, disconnected systems, or repetitive manual work.",
-                  "You need technology that fits your operations instead of forcing your team to change how it works.",
-                  "You want a development partner who understands business decisions, communicates clearly, and remains accountable for the work.",
+                  "You need technology guidance but aren't sure where to begin.",
+                  "Your business has outgrown spreadsheets, disconnected systems, or manual processes.",
+                  "You're investing in software but need help evaluating options or managing implementation.",
+                  "You've experimented with AI tools but need help creating reliable, maintainable business solutions.",
+                  "Your website isn't delivering the visibility, performance, or customer engagement you need.",
+                  "You need ongoing technology leadership without hiring a full-time technical manager.",
                 ].map((item, index) => (
                   <div
                     key={item}
@@ -510,13 +702,120 @@ export default function ServicesPage() {
                       0{index + 1}
                     </span>
 
-                    <p className="max-w-2xl text-base leading-8 text-white/55">
+                    <p className="max-w-2xl text-base leading-8 text-white/65">
                       {item}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* TECHNOLOGY PARTNERSHIPS */}
+        <section
+          id="technology-partnerships"
+          className="mes-section relative overflow-hidden border-t border-white/[0.08]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-blue-500/[0.05] blur-[150px]"
+          />
+
+          <div className="mes-container relative">
+            <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-24">
+              <div>
+                <p className="mes-eyebrow">
+                  <span className="mes-accent-dot" />
+                  Beyond the project
+                </p>
+
+                <h2 className="mt-6 max-w-[14ch] text-[clamp(2.75rem,6vw,5.5rem)] font-semibold leading-[0.94] tracking-[-0.065em]">
+                  Technology leadership.
+                  <span className="mes-accent-text">
+                    {" "}
+                    Without the full-time overhead.
+                  </span>
+                </h2>
+              </div>
+
+              <div className="max-w-xl lg:pt-2">
+                <p className="text-base leading-8 text-white/65">
+                  Your business continues to evolve long after a project is
+                  complete. Your technology should evolve with it.
+                </p>
+
+                <p className="mt-5 text-base leading-8 text-white/65">
+                  MES provides ongoing technology consulting, systems
+                  improvement, project oversight, and implementation support
+                  tailored to the needs of your organization.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-16 grid gap-5 lg:mt-24 lg:grid-cols-3">
+              {technologyPartnerships.map((partnership, index) => {
+                const Icon = partnership.icon;
+
+                return (
+                  <Reveal
+                    key={partnership.number}
+                    direction="up"
+                    delay={index * 90}
+                    className="h-full"
+                  >
+                    <article className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition-all duration-300 hover:border-blue-400/30 hover:bg-white/[0.04]">
+                      <div className="flex items-center justify-between">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-blue-500/[0.06] text-blue-300">
+                          <Icon aria-hidden="true" className="h-5 w-5" />
+                        </div>
+
+                        <span className="font-mono text-xs text-blue-300/70">
+                          {partnership.number}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-8 text-3xl font-semibold tracking-[-0.045em] text-white">
+                        {partnership.title}
+                      </h3>
+
+                      <p className="mt-5 text-base leading-8 text-white/65">
+                        {partnership.description}
+                      </p>
+
+                      <ul className="mt-8 flex-1 border-t border-white/10">
+                        {partnership.services.map((service) => (
+                          <li
+                            key={service}
+                            className="flex items-start gap-3 border-b border-white/[0.08] py-4 text-sm leading-6 text-white/65"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400"
+                            />
+
+                            {service}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Link
+                        href="/#contact"
+                        className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-blue-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+                      >
+                        Explore this partnership
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                      </Link>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-7 text-white/60">
+              Every partnership is structured around your business objectives,
+              technology requirements, and level of support.
+            </p>
           </div>
         </section>
 

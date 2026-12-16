@@ -29,31 +29,31 @@ type Choice = {
 
 const choices: Choice[] = [
   {
-    mode: "build",
+    mode: "clarify",
     number: "01",
-    title: "Build something new",
+    title: "Find the right direction",
     description:
-      "Turn an idea, opportunity, or operational need into software designed around the way your organization actually works.",
-    outcome: "From early direction to a working product.",
-    icon: Blocks,
+      "Understand your business challenges, evaluate your existing technology, and identify the right opportunities before committing time and resources.",
+    outcome: "Clear priorities. Confident business decisions.",
+    icon: Compass,
   },
   {
     mode: "improve",
     number: "02",
     title: "Improve what exists",
     description:
-      "Modernize an aging system, simplify a complicated workflow, or improve an experience that is creating unnecessary friction.",
-    outcome: "Better tools without starting over blindly.",
+      "Simplify inefficient processes, connect disconnected systems, and make the technology your business already depends on work better.",
+    outcome: "Stronger operations without unnecessary investment.",
     icon: RefreshCw,
   },
   {
-    mode: "clarify",
+    mode: "build",
     number: "03",
-    title: "Find the right direction",
+    title: "Build something new",
     description:
-      "Clarify the problem, evaluate the options, and create a practical technology path before committing resources to a build.",
-    outcome: "Confident decisions before development begins.",
-    icon: Compass,
+      "Turn business requirements into practical technology solutions, from custom software and websites to integrated systems and intelligent workflows.",
+    outcome: "Purpose-built solutions that support business growth.",
+    icon: Blocks,
   },
 ];
 
@@ -96,10 +96,11 @@ export function ChoiceSection({
 
           <div className="max-w-xl lg:justify-self-end lg:pb-2">
             <p className="mes-body-large">
-              Some businesses need a new website or custom application. Others
-              need to improve a system they already depend on. Sometimes the
-              most valuable first step is determining which solution will create
-              the most meaningful progress.
+              Every business faces different challenges. Some need clearer
+              direction, others need better processes or more effective
+              technology. MES helps you identify what is holding your business
+              back and determine the right path forward — from strategy and
+              planning to implementation and ongoing improvement.
             </p>
           </div>
         </div>
@@ -149,10 +150,14 @@ export function ChoiceSection({
 
             return (
               <article
-                key={choice.title}
-                tabIndex={0}
+                key={choice.mode}
                 onMouseEnter={() => onModeChange(choice.mode)}
                 onFocus={() => onModeChange(choice.mode)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    onModeChange("idle");
+                  }
+                }}
                 onClick={() => onSelectMode(choice.mode)}
                 className={[
                   "group relative flex min-h-[31rem] cursor-pointer flex-col overflow-hidden px-1 py-10 transition-all duration-500",
@@ -228,11 +233,13 @@ export function ChoiceSection({
 
                     <button
                       type="button"
+                      aria-label={`Choose path: ${choice.title}`}
+                      aria-pressed={selectedMode === choice.mode}
                       onClick={(event) => {
                         event.stopPropagation();
                         onSelectMode(choice.mode);
                       }}
-                      className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white/65 transition-colors duration-300 hover:text-white focus-visible:text-white"
+                      className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-white/65 transition-colors duration-300 hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
                     >
                       Choose this path
                       <ArrowUpRight
@@ -255,8 +262,9 @@ export function ChoiceSection({
         {/* SECTION: Closing statement */}
         <div className="mt-10 flex flex-col gap-4 border-b border-white/[0.08] pb-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-6 text-white/38">
-            These are starting points, not fixed packages. The work is shaped
-            around the problem—not forced into a predefined service.
+            The right solution starts with understanding your business. We
+            recommend what makes sense for your operations, your goals, and your
+            investment — not simply what we can build.
           </p>
 
           <Link

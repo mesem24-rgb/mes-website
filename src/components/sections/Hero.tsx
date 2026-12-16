@@ -44,8 +44,8 @@ export function Hero() {
             <span>Meaningful. Empowering. Solutions.</span>
           </div>
 
-          <h1 className="mt-6 max-w-[10ch] text-5xl font-semibold leading-[0.9] tracking-[-0.065em] text-white sm:text-6xl md:text-7xl lg:text-[6.5rem]">
-            Software
+          <h1 className="mt-6 max-w-[12ch] text-[clamp(2.5rem,11vw,3rem)] font-semibold leading-[0.9] tracking-[-0.065em] text-white sm:text-6xl md:text-7xl lg:text-[6.5rem]">
+            Technology
             <br />
             <span className="text-white/90">that fits</span>
             <br />
@@ -58,9 +58,9 @@ export function Hero() {
 
           <div className="mt-10 max-w-2xl">
             <p className="mes-body-large">
-              Start with what you&apos;re trying to accomplish. MES helps shape
-              the right website, software, workflow, or direction around the way
-              your business actually works.
+              MES helps businesses identify challenges, improve operations, and
+              implement the right technology. From business strategy to software
+              solutions, we make technology work for you.
             </p>
 
             <TrackedLink

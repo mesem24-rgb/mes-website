@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 132" fill="none">
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0072E3"></stop>
+      <stop offset="100%" stop-color="#00A8FF"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- M -->
+  <path d="M8 86 L32 12 Q38 2 49 12
+       L91 53 L133 12 Q144 2 151 12
+       L176 86 H148 L132 38 L100 70
+       Q91 78 82 70 L49 38 L33 86 Z" fill="#FFFFFF"></path>
+
+  <!-- E -->
+  <path d="M164 8 H278 L265 29 H173 Z" fill="url(#blue)"></path>
+
+  <path d="M174 38 H259 L247 59 H182 Z" fill="url(#blue)"></path>
+
+  <path d="M184 68 H277 L264 89 H192 Z" fill="url(#blue)"></path>
+
+  <!-- S -->
+  <path d="M400 8 H310
+       C272 8 267 59 305 59
+       H360
+       C369 59 369 68 360 68
+       H277 L264 89 H362
+       C401 89 405 38 367 38
+       H310
+       C301 38 301 29 310 29
+       H387 Z" fill="#FFFFFF"></path>
+
+  <!-- SOLUTIONS -->
+  <text x="200" y="123" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="23" font-weight="500" letter-spacing="9" text-anchor="middle">SOLUTIONS</text>
+
+</svg>
