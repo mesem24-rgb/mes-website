@@ -106,19 +106,10 @@ body {
       var(--mes-background) 100%
     );
   color: var(--mes-text-primary);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans, system-ui), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-body,
-button,
-a,
-input,
-textarea,
-select {
-  font: inherit;
 }
 
 button,
@@ -128,11 +119,6 @@ a {
 
 button {
   cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
 }
 
 img,
@@ -669,4 +655,38 @@ canvas {
   .mes-icon-surface:hover {
     transform: none;
   }
+}
+/* MES consulting editorial layouts */
+.mes-editorial-section {
+  padding-block: clamp(3rem, 7vw, 7rem);
+  scroll-margin-top: 5rem;
+}
+.mes-editorial-heading {
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.mes-page-heading {
+  font-size: clamp(2.75rem, 7.5vw, 6.25rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.mes-button {
+  white-space: normal;
+  text-align: center;
+}
+.mes-button-primary {
+  background: #1d64d6;
+}
+.mes-button-primary:hover {
+  background: #225fbd;
+}
+.mes-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }

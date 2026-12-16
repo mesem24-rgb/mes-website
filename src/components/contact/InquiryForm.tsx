@@ -1,407 +1,152 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
-import { useRouter } from "next/navigation";
-
+import { useRouter, useSearchParams } from "next/navigation";
 import { trackClarityEvent } from "@/lib/clarity";
 
-type FormStatus = "idle" | "submitting" | "error";
-
-type InquiryFormData = {
-  name: string;
-  email: string;
-  company: string;
-  phone: string;
-  projectType: string;
-  budget: string;
-  message: string;
+const interests = {
+  direction: "Business & technology consulting",
+  "project-management": "Technical project management",
+  workflow: "Systems & workflow improvement",
+  implementation: "Software implementation",
+  "new-product": "Custom software development",
+  "improve-existing": "Improve an existing system",
+  website: "Website development or optimization",
+  partnership: "Ongoing technology partnership",
+  other: "Not sure yet / something else",
 };
 
-const initialFormData: InquiryFormData = {
-  name: "",
-  email: "",
-  company: "",
-  phone: "",
-  projectType: "",
-  budget: "",
-  message: "",
-};
-
-const inputClasses =
-  "w-full border-b border-white/12 bg-transparent px-0 py-4 text-base text-white outline-none transition-colors duration-300 placeholder:text-white/25 focus:border-blue-400";
-
-type JourneyContext = {
-  path: string;
-  focus: string;
-  pathLabel: string;
-  focusLabel: string;
-};
-
-const journeyPathLabels: Record<string, string> = {
-  build: "Build something new",
-  improve: "Improve what exists",
+const pathLabels: Record<string, string> = {
   clarify: "Find the right direction",
+  improve: "Improve what exists",
+  build: "Build something new",
 };
 
-const journeyFocusLabels: Record<string, string> = {
-  website: "A website",
-  "business-app": "A business application",
-  "internal-tool": "An internal tool",
-  "existing-software": "Existing software",
-  workflow: "A workflow or process",
+const focusLabels: Record<string, string> = {
+  technology: "Technology or software choices",
   idea: "An idea",
-  technology: "Technology options",
-  process: "A business process",
-  "not-sure": "I’m not sure yet",
+  process: "Business & technology assessment",
+  "project-management": "Technical project management",
+  partnership: "Ongoing technology partnership",
+  workflow: "Manual work or disconnected systems",
+  "existing-software": "Existing software",
+  website: "Website development or optimization",
+  implementation: "New software implementation",
+  "business-app": "Custom application or internal tool",
+  "internal-tool": "An internal tool",
+  "not-sure": "Not sure yet",
 };
 
-function getProjectTypeFromJourney(path: string, focus: string) {
-  if (focus === "website") {
-    return "website";
-  }
-
-  if (path === "build") {
-    return "new-product";
-  }
-
-  if (path === "improve") {
-    if (focus === "workflow") {
-      return "workflow";
-    }
-
-    return "improve-existing";
-  }
-
-  if (path === "clarify") {
-    return "direction";
-  }
-
-  return "";
+function getInterest(path: string, focus: string) {
+  if (["website", "workflow", "implementation", "project-management", "partnership"].includes(focus)) return focus;
+  if (path === "clarify") return "direction";
+  if (path === "improve") return "improve-existing";
+  if (path === "build" && focus !== "not-sure") return "new-product";
+  return "other";
 }
+
+const initialData = { name: "", email: "", company: "", phone: "", budget: "", message: "" };
+const fieldClass = "mt-2 w-full rounded-md border border-white/20 bg-[#090f19] px-3 py-3 text-base text-white placeholder:text-white/40 focus:border-blue-400 focus:ring-1 focus:ring-blue-400";
+const labelClass = "block text-sm font-semibold text-white/85";
 
 export function InquiryForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const path = params.get("path") ?? "";
+  const focus = params.get("focus") ?? "";
+  const hasContext = Object.hasOwn(pathLabels, path) && Object.hasOwn(focusLabels, focus);
+  const defaultInterest = hasContext ? getInterest(path, focus) : "";
+  // A new journey link updates the defaults, while edits remain intact for the same journey.
+  const contextKey = `${path}:${focus}`;
+  const [interestOverride, setInterestOverride] = useState<{ key: string; value: string } | null>(null);
+  const interest = interestOverride?.key === contextKey ? interestOverride.value : defaultInterest;
+  const [data, setData] = useState(initialData);
+  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [error, setError] = useState("");
 
-  const [journeyContext, setJourneyContext] = useState<JourneyContext | null>(
-    null,
-  );
-
-  const [formData, setFormData] = useState<InquiryFormData>(initialFormData);
-
-  const [status, setStatus] = useState<FormStatus>("idle");
-
-  const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-
-    const path = params.get("path");
-    const focus = params.get("focus");
-
-    if (!path || !focus) {
-      return;
-    }
-
-    const pathLabel = journeyPathLabels[path];
-    const focusLabel = journeyFocusLabels[focus];
-
-    if (!pathLabel || !focusLabel) {
-      return;
-    }
-
-    setJourneyContext({
-      path,
-      focus,
-      pathLabel,
-      focusLabel,
-    });
-
-    const projectType = getProjectTypeFromJourney(path, focus);
-
-    if (projectType) {
-      setFormData((current) => ({
-        ...current,
-        projectType,
-      }));
-    }
-  }, []);
-
-  function updateField(field: keyof InquiryFormData, value: string) {
-    setFormData((current) => ({
-      ...current,
-      [field]: value,
-    }));
+  function update(field: keyof typeof initialData, value: string) {
+    setData((current) => ({ ...current, [field]: value }));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
+    if (status === "submitting") return;
     setStatus("submitting");
-    setErrorMessage("");
+    setError("");
 
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...formData,
-          journeyPath: journeyContext?.pathLabel || "",
-          journeyFocus: journeyContext?.focusLabel || "",
+          ...data,
+          projectType: interest || "other",
+          journeyPath: hasContext ? pathLabels[path] : "",
+          journeyFocus: hasContext ? focusLabels[focus] : "",
         }),
       });
-
-      const result = (await response.json()) as {
-        message?: string;
-      };
-
-      if (!response.ok) {
-        throw new Error(
-          result.message || "Your inquiry could not be submitted.",
-        );
-      }
-
+      const result = await response.json() as { message?: string };
+      if (!response.ok) throw new Error(result.message || "Your inquiry could not be submitted.");
       trackClarityEvent("inquiry_submitted");
-
-      setFormData(initialFormData);
-
       router.push("/thank-you");
     } catch (error) {
       setStatus("error");
-
       trackClarityEvent("inquiry_error");
-
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
-      );
+      setError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     }
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="border border-white/[0.08] bg-white/[0.025] p-6 sm:p-10"
-    >
-      {journeyContext && (
-        <div className="mb-10 border-b border-white/[0.08] pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-300/70">
-            Your starting point
-          </p>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-white/70">{journeyContext.pathLabel}</span>
-
-            <ArrowUpRight
-              aria-hidden="true"
-              className="h-3.5 w-3.5 rotate-45 text-white/25"
-            />
-
-            <span className="font-semibold text-white">
-              {journeyContext.focusLabel}
-            </span>
-          </div>
-
-          <p className="mt-4 max-w-xl text-sm leading-6 text-white/45">
-            We&apos;ll carry this context into the conversation. Add whatever
-            else you think would help us understand the need.
-          </p>
+    <form onSubmit={handleSubmit} className="rounded-xl border border-white/12 bg-[#101827] p-5 sm:p-8">
+      {hasContext && (
+        <div className="mb-6 rounded-lg border border-blue-400/25 bg-blue-400/8 px-4 py-3 text-sm leading-6 text-blue-100">
+          <strong>Your starting point:</strong> {pathLabels[path]} · {focusLabels[focus]}
         </div>
       )}
-
-      <div className="grid gap-x-8 sm:grid-cols-2">
-        <label className="block">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-            Name *
-          </span>
-
-          <input
-            required
-            type="text"
-            autoComplete="name"
-            value={formData.name}
-            onChange={(event) => updateField("name", event.target.value)}
-            placeholder="Your name"
-            className={inputClasses}
-          />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className={labelClass}>Name *
+          <input required maxLength={120} name="name" autoComplete="name" value={data.name} onChange={(e) => update("name", e.target.value)} className={fieldClass} />
         </label>
-
-        <label className="mt-8 block sm:mt-0">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-            Email *
-          </span>
-
-          <input
-            required
-            type="email"
-            autoComplete="email"
-            value={formData.email}
-            onChange={(event) => updateField("email", event.target.value)}
-            placeholder="you@company.com"
-            className={inputClasses}
-          />
+        <label className={labelClass}>Email *
+          <input required maxLength={254} name="email" type="email" autoComplete="email" value={data.email} onChange={(e) => update("email", e.target.value)} className={fieldClass} />
         </label>
-
-        <label className="mt-8 block">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-            Company
-          </span>
-
-          <input
-            type="text"
-            autoComplete="organization"
-            value={formData.company}
-            onChange={(event) => updateField("company", event.target.value)}
-            placeholder="Company or organization"
-            className={inputClasses}
-          />
+        <label className={`${labelClass} sm:col-span-2`}>Company (optional)
+          <input maxLength={160} name="company" autoComplete="organization" value={data.company} onChange={(e) => update("company", e.target.value)} className={fieldClass} />
         </label>
-
-        <label className="mt-8 block">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-            Phone
-          </span>
-
-          <input
-            type="tel"
-            autoComplete="tel"
-            value={formData.phone}
-            onChange={(event) => updateField("phone", event.target.value)}
-            placeholder="Optional"
-            className={inputClasses}
-          />
+        <label className={`${labelClass} sm:col-span-2`}>How can MES help? (optional)
+          <select name="projectType" value={interest} onChange={(e) => setInterestOverride({ key: contextKey, value: e.target.value })} className={fieldClass}>
+            <option value="">Select an area of interest</option>
+            {Object.entries(interests).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <label className={`${labelClass} sm:col-span-2`}>What would you like to accomplish? *
+          <textarea required maxLength={6000} name="message" rows={4} value={data.message} onChange={(e) => update("message", e.target.value)} placeholder="Tell me a little about the challenge or opportunity." className={`${fieldClass} resize-y`} />
         </label>
       </div>
-
-      <label className="mt-8 block">
-        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-          What can MES help with? *
-        </span>
-
-        <select
-          required
-          value={formData.projectType}
-          onChange={(event) => updateField("projectType", event.target.value)}
-          className={`${inputClasses} appearance-none`}
-        >
-          <option value="" className="bg-[#070b12]">
-            Select a starting point
-          </option>
-
-          <option value="new-product" className="bg-[#070b12]">
-            Build something new
-          </option>
-
-          <option value="improve-existing" className="bg-[#070b12]">
-            Improve an existing system
-          </option>
-
-          <option value="website" className="bg-[#070b12]">
-            Business website
-          </option>
-
-          <option value="workflow" className="bg-[#070b12]">
-            Workflow or automation
-          </option>
-
-          <option value="direction" className="bg-[#070b12]">
-            Help determining the right direction
-          </option>
-
-          <option value="other" className="bg-[#070b12]">
-            Something else
-          </option>
-        </select>
-      </label>
-
-      <label className="mt-8 block">
-        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-          Tell me about the need *
-        </span>
-
-        <textarea
-          required
-          rows={5}
-          value={formData.message}
-          onChange={(event) => updateField("message", event.target.value)}
-          placeholder="Describe the idea, problem, or process you would like to improve."
-          className={`${inputClasses} resize-y`}
-        />
-      </label>
-
-      <label className="mt-8 block">
-        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-          Project range
-        </span>
-
-        <select
-          value={formData.budget}
-          onChange={(event) => updateField("budget", event.target.value)}
-          className={`${inputClasses} appearance-none`}
-        >
-          <option value="" className="bg-[#070b12]">
-            Not sure yet
-          </option>
-
-          <option value="under-2500" className="bg-[#070b12]">
-            Under $2,500
-          </option>
-
-          <option value="2500-5000" className="bg-[#070b12]">
-            $2,500–$5,000
-          </option>
-
-          <option value="5000-10000" className="bg-[#070b12]">
-            $5,000–$10,000
-          </option>
-
-          <option value="10000-25000" className="bg-[#070b12]">
-            $10,000–$25,000
-          </option>
-
-          <option value="25000-plus" className="bg-[#070b12]">
-            $25,000+
-          </option>
-        </select>
-      </label>
-
-      {status === "error" && (
-        <p role="alert" className="mt-6 text-sm leading-6 text-red-300">
-          {errorMessage}
-        </p>
-      )}
-
-      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-md text-xs leading-5 text-white/45">
-          Submitting this form does not create a contract or commitment. It
-          simply begins the conversation.
-        </p>
-
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="mes-button mes-button-primary group justify-center disabled:cursor-not-allowed disabled:bg-blue-500/60 disabled:opacity-80"
-        >
-          {status === "submitting" ? (
-            <>
-              <LoaderCircle
-                aria-hidden="true"
-                className="h-4 w-4 animate-spin"
-              />
-              Sending
-            </>
-          ) : (
-            <>
-              Send inquiry
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </>
-          )}
+      <details className="mt-5 border-t border-white/10 pt-4">
+        <summary className="cursor-pointer text-sm font-medium text-blue-200 hover:text-white">Add phone or estimated budget (optional)</summary>
+        <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <label className={labelClass}>Phone
+            <input maxLength={50} type="tel" name="phone" autoComplete="tel" value={data.phone} onChange={(e) => update("phone", e.target.value)} className={fieldClass} />
+          </label>
+          <label className={labelClass}>Project range
+            <select name="budget" value={data.budget} onChange={(e) => update("budget", e.target.value)} className={fieldClass}>
+              <option value="">Not sure yet</option>
+              <option value="under-2500">Under $2,500</option>
+              <option value="2500-5000">$2,500–$5,000</option>
+              <option value="5000-10000">$5,000–$10,000</option>
+              <option value="10000-25000">$10,000–$25,000</option>
+              <option value="25000-plus">$25,000+</option>
+            </select>
+          </label>
+        </div>
+      </details>
+      {status === "error" && <p role="alert" className="mt-5 text-sm leading-6 text-red-300">{error}</p>}
+      <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-xs text-xs leading-5 text-white/65">A conversation, not a commitment.</p>
+        <button type="submit" disabled={status === "submitting"} className="mes-button mes-button-primary w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
+          {status === "submitting" ? <><LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" /> Sending</> : <>Send inquiry <ArrowUpRight aria-hidden="true" className="h-4 w-4" /></>}
         </button>
       </div>
     </form>

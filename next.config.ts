@@ -9,6 +9,7 @@ const scriptSrc = [
   "https://www.clarity.ms",
   "https://scripts.clarity.ms",
   "https://va.vercel-scripts.com",
+  "https://www.googletagmanager.com",
 ].join(" ");
 
 const nextConfig: NextConfig = {
@@ -56,7 +57,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://*.clarity.ms https://*.vercel-insights.com https://vitals.vercel-insights.com",
+              "connect-src 'self' https://*.clarity.ms https://*.vercel-insights.com https://vitals.vercel-insights.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
               "frame-ancestors 'self'",
               "base-uri 'self'",
               "form-action 'self'",
