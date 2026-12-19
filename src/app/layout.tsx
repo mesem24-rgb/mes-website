@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
@@ -59,6 +59,11 @@ const organizationSchema = {
     "Internal business applications",
     "Software consulting",
   ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#070b12",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
